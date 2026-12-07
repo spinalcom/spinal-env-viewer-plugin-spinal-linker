@@ -51,7 +51,7 @@ export default class SpinalLinkerButton extends SpinalContextApp {
     let selectedNode = option.selectedNode;
     let selectedContext = option.context;
     const param = {
-      relationName: 'hasEndPoint',
+      relationName: 'hasBmsEndPoint',
       relationType: SPINAL_RELATION_PTR_LST_TYPE,
       selectedNode: selectedNode,
       selectedContext: selectedContext,
@@ -61,5 +61,10 @@ export default class SpinalLinkerButton extends SpinalContextApp {
 }
 
 const barName = 'GraphManagerSideBar';
+// const circularMenuName = 'circularMenu';
 
 spinalContextMenuService.registerApp(barName, new SpinalLinkerButton(), [3]);
+// spinalContextMenuService.registerApp(
+//   circularMenuName,
+//   new SpinalLinkerButton(), [3]
+// );
