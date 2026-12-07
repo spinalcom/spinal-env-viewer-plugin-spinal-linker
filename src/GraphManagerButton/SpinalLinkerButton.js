@@ -51,7 +51,7 @@ export default class SpinalLinkerButton extends SpinalContextApp {
     let selectedNode = option.selectedNode;
     let selectedContext = option.context;
     const param = {
-      relationName: 'hasBmsEndPoint',
+      relationName: 'hasBmsEndpoint',
       relationType: SPINAL_RELATION_PTR_LST_TYPE,
       selectedNode: selectedNode,
       selectedContext: selectedContext,
