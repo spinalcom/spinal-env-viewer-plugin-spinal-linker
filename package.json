@@ -3,15 +3,18 @@
   "version": "1.0.4",
   "main": "index",
   "dependencies": {
+    "spinal-core-connectorjs": "git+https://github.com/spinalcom/spinal-core-connectorjs.git",
     "spinal-env-viewer-context-menu-service": "git+https://github.com/spinalcom/spinal-env-viewer-context-menu-service.git",
     "spinal-env-viewer-graph-service": "git+https://github.com/spinalcom/Spinal-Graph-Service.git",
     "spinal-env-viewer-panel-manager-service": "git+https://github.com/spinalcom/spinal-env-viewer-panel-manager-service.git",
     "spinal-env-viewer-panel-manager-service_spinalforgeextention": "git+https://github.com/spinalcom/spinal-env-viewer-panel-manager-service_spinalforgeextention.git",
-    "spinal-env-viewer-vue-components-lib": "git+https://github.com/spinalcom/spinal-env-viewer-vue-components-lib.git",
-    "spinal-env-viewer-context-geographic-service": "git+https://github.com/spinalcom/spinal-env-viewer-context-geographic-service.git",
-    "vue": "^2.5.17",
-    "vue-async-computed": "^3.6.1",
-    "vuex": "^3.0.1"
+    "vue-async-computed": "^3.9.0"
+  },
+  "peerDependencies": {
+    "vue": "^2.7.16"
+  },
+  "engines": {
+    "node": ">=24"
   },
   "browserify": {
     "transform": [
