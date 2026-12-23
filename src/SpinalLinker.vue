@@ -223,6 +223,18 @@ const relationCache = {
   inContext: false,
 };
 
+// info.id of the children of a relation. The synchronous getChildrenIds() answers on a hub not converted, and on a
+// converted hub when the children are listed with their node (256 or less, --graph-list-max of the hub); past that
+// it throws SpinalGraphDataError 'children-not-listed' and the ids are asked to the hub (nothing loaded).
+async function relationChildrenIds(relation) {
+  try {
+    return relation.getChildrenIds();
+  } catch (error) {
+    if (!error || error.code !== 'children-not-listed') throw error;
+  }
+  return relation.getChildrenIdsAsync();
+}
+
 export default {
   name: 'SpinalLinker',
   components: { SpinalLinkerDialogShowItems },
@@ -547,16 +559,23 @@ export default {
     // remove the target from every relation type holding it under relationName
     async removeLink(sourceNode, targetNode) {
       const targetId = targetNode.getId().get();
-      const promises = [];
+      const relations = [];
       for (const [type, relationMap] of sourceNode.children) {
         if (!relationMap.has(this.relationName)) continue;
-        const relation = relationMap.getElement(this.relationName);
-        if (relation.getChildrenIds().includes(targetId)) {
+        relations.push([type, relationMap.getElement(this.relationName)]);
+      }
+      // (a relation past 256 children does not list them with its node on a converted hub: asked to the hub)
+      const idsOfRelations = await Promise.all(
+        relations.map(([, relation]) => relationChildrenIds(relation))
+      );
+      const promises = [];
+      relations.forEach(([type], index) => {
+        if (idsOfRelations[index].includes(targetId)) {
           promises.push(
             sourceNode.removeChild(targetNode, this.relationName, type)
           );
         }
-      }
+      });
       await Promise.all(promises);
     },
     async unlinkNode(target) {
